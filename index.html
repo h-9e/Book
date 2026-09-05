@@ -1,0 +1,975 @@
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>传承EH密码</title>
+<!-- SheetJS xlsx CDN -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root {
+    color-scheme: light;
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --line: #d9dee7;
+    --text: #111827;
+    --muted: #6b7280;
+    --brand: #2563eb;
+    --good: #16a34a;
+    --warn: #f59e0b;
+    --danger: #dc2626;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+    --radius: 12px;
+}
+* {
+    box-sizing: border-box;
+}
+html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Arial, "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+/* 美化滚动条 */
+::-webkit-scrollbar {
+    width: 6px;
+    height:6px;
+}
+::-webkit-scrollbar-thumb {
+    background:#c5c9d1;
+    border-radius:4px;
+}
+.wrap {
+    width: min(1220px, calc(100% - 24px));
+    margin: 0 auto;
+    padding: 24px 0 40px;
+    position: relative;
+    z-index: 1;
+}
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.record.is-hidden {
+    background: #eceff3;
+    border-color: #d9dee6;
+    opacity: 0.6;
+}
+.brand-card {
+    padding: 22px;
+}
+.nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.brand-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    background: transparent;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text);
+    background: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1;
+}
+.eyebrow {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    background: transparent;
+    font-size: 12px;
+}
+h1 {
+    margin: 14px 0 10px;
+    font-size: clamp(24px,4vw,36px);
+    line-height: 1.05;
+}
+.lead {
+    margin: 0;
+    color: var(--muted);
+    max-width: 78ch;
+    line-height: 1.7;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+.stat {
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+.stat strong {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+.stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
+.side-card {
+    padding: 18px;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+}
+.tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.tab-btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+}
+.tab-btn.is-active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+.tab-panel {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    max-width: 100%;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+.tab-panel[hidden] {
+    display: none;
+}
+.tab-panel h3 {
+    margin: 14px 0 6px;
+    font-size: 15px;
+}
+.tab-panel h3:first-child {
+    margin-top: 0;
+}
+.tab-panel p {
+    margin: 0 0 8px;
+}
+.tab-panel ul, .tab-panel ol {
+    margin: 0 0 10px 20px;
+    padding: 0;
+}
+.tab-panel li {
+    margin-bottom: 6px;
+}
+.pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 6px 10px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+}
+.pill.good, .pill.brand, .pill.warn {
+    color: var(--muted);
+}
+.toolbar, .form-grid, .search-row {
+    display: grid;
+    gap: 12px;
+}
+.toolbar {
+    grid-template-columns: 1.1fr 0.8fr auto auto;
+    margin-bottom: 14px;
+}
+.toolbar .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.toolbar .actions > * {
+    width: 100%;
+}
+.search-row {
+    grid-template-columns: 1fr auto;
+    margin-bottom: 14px;
+}
+input, textarea, button, select {
+    font: inherit;
+}
+.field-wrap {
+    position:relative;
+}
+.field {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 11px 12px;
+    outline: none;
+    transition: border-color .18s ease, background .18s ease;
+}
+.field:focus {
+    border-color: var(--brand);
+    background: #fff;
+}
+.field-eye {
+    position:absolute;
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:var(--muted);
+    padding:4px;
+}
+textarea.field {
+    min-height: 96px;
+    resize: vertical;
+}
+.btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    color: #fff;
+    background: var(--brand);
+    font-weight: 600;
+    box-shadow: none;
+    transition: filter 0.2s ease;
+}
+.btn:hover {
+    filter: brightness(0.95);
+}
+.btn.secondary {
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+.btn.danger {
+    color: white;
+    background: var(--danger);
+}
+.grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+.panel {
+    padding: 16px;
+}
+.panel h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+}
+.form-grid {
+    grid-template-columns: 1fr 1fr;
+}
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+.hint {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+.list {
+    display: grid;
+    gap: 12px;
+}
+.record {
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    display: grid;
+    gap: 10px;
+    transition: border-color 0.2s;
+}
+.record:hover {
+    border-color:#b8c2d3;
+}
+.record-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: start;
+}
+.record h3 {
+    margin: 0;
+    font-size: 18px;
+}
+.meta {
+    color: var(--muted);
+    font-size: 12px;
+}
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.tag {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #f9fafb;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 12px;
+    word-break: break-all;
+}
+.tag a {
+    color:var(--brand);
+    text-decoration:none;
+}
+.record-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.record-actions button {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    transition:background 0.2s;
+}
+.record-actions button:hover {
+    background:#f3f4f6;
+}
+.empty {
+    padding: 34px 18px;
+    color: var(--muted);
+    text-align: center;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    background: #fff;
+}
+.footer-note {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+.beian {
+    margin-top: 18px;
+    padding: 14px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.beian .notice {
+    color: #ff0000;
+}
+.beian a {
+    color: #000000;
+    text-decoration: none;
+}
+.beian .gongan {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.beian .gongan img {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+.beian .black {
+    color: #000000;
+}
+/*toast提示*/
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:30px;
+    transform:translateX(-50%);
+    background:#1f2937;
+    color:white;
+    padding:10px 18px;
+    border-radius:8px;
+    font-size:14px;
+    z-index:9999;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.25s;
+}
+.toast.show{
+    opacity:1;
+}
+@media (max-width: 960px) {
+    .hero, .grid, .toolbar {
+        grid-template-columns: 1fr;
+    }
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <section class="card panel" style="margin-bottom:18px;">
+        <div class="toolbar">
+            <input id="searchInput" class="field" placeholder="搜索名称、账号、密码、备注、链接..." />
+            <div class="actions">
+                <button id="exportBtn" class="btn secondary">导出 XLSX</button>
+                <label class="btn secondary" style="display:inline-flex;align-items:center;justify-content:center;">
+                    导入 XLSX
+                    <input id="importInput" type="file" accept=".xlsx,.xls" hidden />
+                </label>
+            </div>
+            <button id="clearBtn" class="btn danger">清空全部</button>
+        </div>
+        <div class="stats">
+            <div class="stat">
+                <strong id="statCount">0</strong>
+                <span>全部记录</span>
+            </div>
+            <div class="stat">
+                <strong id="statShown">0</strong>
+                <span>搜索结果</span>
+            </div>
+        </div>
+        <div class="search-row">
+            <div class="hint" style="margin:0;">支持实时搜索，可用空格或逗号输入多个关键字，例如“Yi”。</div>
+        </div>
+    </section>
+    <section class="grid">
+        <!-- 表单区域 -->
+        <div class="card panel">
+            <h2 id="formTitle">新增记录</h2>
+            <div class="form-grid">
+                <input id="nameInput" class="field full" placeholder="(必填) 名称" />
+                <input id="accountInput" class="field full" placeholder="(必填) 账号/用户名" />
+                <div class="field-wrap full">
+                    <input id="passwordInput" class="field" placeholder="(必填) 密码" type="password" />
+                    <button type="button" id="innerEyeBtn" class="field-eye">👁</button>
+                </div>
+                <input id="linkInput" class="field full" placeholder="网站地址" />
+                <input id="tagInput" class="field full" placeholder="标签，例如：工作 / 私人 / 重要" />
+                <textarea id="noteInput" class="field full" placeholder="备注"></textarea>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+                <button id="saveBtn" class="btn">保存记录</button>
+                <button id="resetBtn" class="btn secondary">重置</button>
+                <button id="toggleMaskBtn" class="btn secondary">列表显示密码</button>
+            </div>
+        </div>
+        <!-- 记录列表区域 -->
+        <div class="card panel">
+            <h2>记录列表</h2>
+            <div id="list" class="list"></div>
+        </div>
+    </section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DB_NAME = 'offline-password-manager-db';
+const DB_VERSION = 1;
+const STORE_NAME = 'vault';
+const RECORD_KEY = 'items';
+const state = {
+    items: [],
+    query: '',
+    editingId: null,
+    showPasswords: false,
+    dbReady: null
+};
+const els = {
+    statCount: document.getElementById('statCount'),
+    statShown: document.getElementById('statShown'),
+    searchInput: document.getElementById('searchInput'),
+    exportBtn: document.getElementById('exportBtn'),
+    importInput: document.getElementById('importInput'),
+    clearBtn: document.getElementById('clearBtn'),
+    formTitle: document.getElementById('formTitle'),
+    nameInput: document.getElementById('nameInput'),
+    accountInput: document.getElementById('accountInput'),
+    passwordInput: document.getElementById('passwordInput'),
+    innerEyeBtn: document.getElementById('innerEyeBtn'),
+    linkInput: document.getElementById('linkInput'),
+    tagInput: document.getElementById('tagInput'),
+    noteInput: document.getElementById('noteInput'),
+    saveBtn: document.getElementById('saveBtn'),
+    resetBtn: document.getElementById('resetBtn'),
+    toggleMaskBtn: document.getElementById('toggleMaskBtn'),
+    list: document.getElementById('list'),
+    toast:document.getElementById('toast')
+};
+//toast提示
+function showToast(msg, duration=1200){
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    setTimeout(()=>els.toast.classList.remove('show'),duration);
+}
+function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+function toBase64(arrayBuffer) {
+    const bytes = new Uint8Array(arrayBuffer);
+    let binary = '';
+    for (let index = 0; index < bytes.length; index += 1) {
+        binary += String.fromCharCode(bytes[index]);
+    }
+    return btoa(binary);
+}
+function fromBase64(base64) {
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+        bytes[index] = binary.charCodeAt(index);
+    }
+    return bytes;
+}
+function getKeyMaterial() {
+    const secret = 'offline-password-manager-static-key-v1';
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveKey']);
+}
+async function deriveKey(salt) {
+    const keyMaterial = await getKeyMaterial();
+    return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false, ['encrypt', 'decrypt']
+    );
+}
+async function encryptPayload(payload) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const key = await deriveKey(salt);
+    const encoded = new TextEncoder().encode(JSON.stringify(payload));
+    const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+    return {
+        format: 'encrypted-password-vault',
+        algorithm: 'AES-256-GCM',
+        salt: toBase64(salt),
+        iv: toBase64(iv),
+        cipher: toBase64(cipher)
+    };
+}
+async function decryptPayload(envelope) {
+    const salt = fromBase64(envelope.salt);
+    const iv = fromBase64(envelope.iv);
+    const cipher = fromBase64(envelope.cipher);
+    const key = await deriveKey(salt);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+    return JSON.parse(new TextDecoder().decode(plain));
+}
+function openDatabase() {
+    if (state.dbReady) return state.dbReady;
+    state.dbReady = new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = () => {
+            const db = request.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME);
+            }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+    return state.dbReady;
+}
+async function readStore() {
+    const db = await openDatabase();
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(STORE_NAME, 'readonly');
+        const store = transaction.objectStore(STORE_NAME);
+        const request = store.get(RECORD_KEY);
+        request.onsuccess = async () => {
+            const value = request.result;
+            if (!value) { resolve([]); return; }
+            try {
+                const decoded = await decryptPayload(value);
+                resolve(Array.isArray(decoded) ? decoded : []);
+            } catch { resolve([]); }
+        };
+        request.onerror = () => reject(request.error);
+    });
+}
+async function writeStore(items) {
+    const db = await openDatabase();
+    const encrypted = await encryptPayload(items);
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(STORE_NAME, 'readwrite');
+        const store = transaction.objectStore(STORE_NAME);
+        const request = store.put(encrypted, RECORD_KEY);
+        request.onsuccess = () => resolve();
+        request.onerror = () => reject(request.error);
+    });
+}
+async function load() {
+    try {
+        state.items = await readStore();
+    } catch (e) {
+        console.error('load error',e);
+        state.items = [];
+    }
+}
+async function save() {
+    await writeStore(state.items);
+}
+function matchesKeywords(item, keywords) {
+    const searchableText = [item.name, item.account, item.password, item.note, item.link, item.tag]
+        .map(value => String(value || '').toLowerCase())
+        .join(' ');
+    return keywords.some(keyword => searchableText.includes(keyword));
+}
+function filteredItems() {
+    const keywords = state.query
+        .trim()
+        .toLowerCase()
+        .split(/[\s,，]+/)
+        .filter(Boolean);
+    if (!keywords.length) return state.items;
+    return state.items.filter(item => matchesKeywords(item, keywords));
+}
+//安全过滤链接，过滤javascript伪协议
+function safeUrl(url){
+    if(!url) return '';
+    const low = url.toLowerCase().trim();
+    if(low.startsWith('javascript:') || low.startsWith('data:')) return '';
+    return url;
+}
+function render() {
+    const items = filteredItems();
+    els.statCount.textContent = state.items.length;
+    els.statShown.textContent = items.length;
+    if (!items.length) {
+        els.list.innerHTML = '<div class="empty">暂无匹配记录，试试新增一条，或者清空搜索关键字。</div>';
+        return;
+    }
+    els.list.innerHTML = items.map(item => {
+        const masked = state.showPasswords ? escapeHtml(item.password || '') : '••••••••••••';
+        const link = safeUrl(item.link);
+        return `
+        <article class="record${item.hidden ? ' is-hidden' : ''}" data-id="${item.id}">
+            <div class="record-head">
+                <div>
+                    <h3>${escapeHtml(item.name || '(未命名)')}</h3>
+                    <div class="meta">更新于 ${formatDate(item.updatedAt)}</div>
+                </div>
+                <div class="record-actions">
+                    <button data-action="copy-name">复制名称</button>
+                    <button data-action="copy-account">复制账号</button>
+                    <button data-action="copy-password">复制密码</button>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">账号：${escapeHtml(item.account || '空')}</span>
+                <span class="tag">密码：${escapeHtml(masked)}</span>
+                ${item.tag ? `<span class="tag">标签：${escapeHtml(item.tag)}</span>` : ''}
+                ${link ? `<a class="tag" href="${escapeAttr(link)}" target="_blank" rel="noopener noreferrer">打开链接</a>` : ''}
+            </div>
+            <div class="meta" style="white-space:pre-wrap; word-break:break-word;">${escapeHtml(item.note || '无备注')}</div>
+            <div class="record-actions">
+                <button data-action="edit">编辑</button>
+                <button data-action="toggle-hide">隐藏</button>
+                <button data-action="delete">删除</button>
+            </div>
+        </article>
+        `;
+    }).join('');
+}
+function escapeHtml(text) {
+    return String(text)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+}
+function escapeAttr(text) {
+    return String(text)
+        .replaceAll('&', '&amp;')
+        .replaceAll('"', '&quot;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll("'", '&#39;');
+}
+function formatDate(value) {
+    return new Date(value).toLocaleString('zh-CN', { hour12: false });
+}
+function resetForm() {
+    state.editingId = null;
+    els.formTitle.textContent = '新增密码';
+    els.saveBtn.textContent = '保存记录';
+    els.nameInput.value = '';
+    els.accountInput.value = '';
+    els.passwordInput.value = '';
+    els.linkInput.value = '';
+    els.tagInput.value = '';
+    els.noteInput.value = '';
+}
+function fillForm(item) {
+    state.editingId = item.id;
+    els.formTitle.textContent = '编辑密码';
+    els.saveBtn.textContent = '更新记录';
+    els.nameInput.value = item.name || '';
+    els.accountInput.value = item.account || '';
+    els.passwordInput.value = item.password || '';
+    els.linkInput.value = item.link || '';
+    els.tagInput.value = item.tag || '';
+    els.noteInput.value = item.note || '';
+}
+function readForm() {
+    return {
+        name: els.nameInput.value.trim(),
+        account: els.accountInput.value.trim(),
+        password: els.passwordInput.value.trim(),
+        link: els.linkInput.value.trim(),
+        tag: els.tagInput.value.trim(),
+        note: els.noteInput.value.trim()
+    };
+}
+async function persistItem() {
+    const data = readForm();
+    if (!data.name || !data.account || !data.password) {
+        alert('名称、账号、密码不能为空');
+        return;
+    }
+    if (state.editingId) {
+        const item = state.items.find(entry => entry.id === state.editingId);
+        if (!item) return;
+        Object.assign(item, data, { updatedAt: Date.now() });
+    } else {
+        const duplicate = state.items.some(item =>
+            item.name === data.name &&
+            item.account === data.account &&
+            item.password === data.password
+        );
+        if (duplicate) {
+            alert('该记录已存在，不能重复新增');
+            return;
+        }
+        state.items.unshift({
+            id: uid(),
+            ...data,
+            hidden: false,
+            createdAt: Date.now(),
+            updatedAt: Date.now()
+        });
+    }
+    await save();
+    resetForm();
+    render();
+    showToast('保存成功');
+}
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text || '');
+        showToast('已复制到剪贴板');
+    } catch {
+        const temp = document.createElement('textarea');
+        temp.value = text || '';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+        showToast('已复制到剪贴板');
+    }
+}
+
+// ========== XLSX导出 ==========
+function exportXlsx() {
+    const exportItems = state.items.filter(item => !item.hidden).map(i=>({
+        "名称":i.name||"",
+        "账号":i.account||"",
+        "密码":i.password||"",
+        "网站链接":i.link||"",
+        "标签":i.tag||"",
+        "备注":i.note||"",
+        "创建时间":new Date(i.createdAt).toLocaleString('zh-CN'),
+        "更新时间":new Date(i.updatedAt).toLocaleString('zh-CN')
+    }));
+    const ws = XLSX.utils.json_to_sheet(exportItems);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "密码表");
+    const exportTime = new Date();
+    const pad = v=>String(v).padStart(2,'0');
+    const filename = `password-vault-${exportTime.getFullYear()}-${pad(exportTime.getMonth()+1)}-${pad(exportTime.getDate())}_${pad(exportTime.getHours())}-${pad(exportTime.getMinutes())}.xlsx`;
+    XLSX.writeFile(wb, filename);
+    showToast("XLSX导出完成");
+}
+
+// ========== XLSX导入 ==========
+async function importXlsx(file){
+    const buf = await file.arrayBuffer();
+    const wb = XLSX.read(buf, {type:"array"});
+    const sheetName = wb.SheetNames[0];
+    const ws = wb.Sheets[sheetName];
+    const jsonArr = XLSX.utils.sheet_to_json(ws);
+    if(!Array.isArray(jsonArr) || jsonArr.length===0){
+        alert("Excel中没有读取到有效数据");
+        return;
+    }
+    const existingIds = new Set(state.items.map(i=>i.id));
+    const normalized = jsonArr.map(row=>{
+        return {
+            id: uid(),
+            name: String(row["名称"]||""),
+            account: String(row["账号"]||""),
+            password: String(row["密码"]||""),
+            link: String(row["网站链接"]||""),
+            tag: String(row["标签"]||""),
+            note: String(row["备注"]||""),
+            hidden: false,
+            createdAt: Date.now(),
+            updatedAt: Date.now()
+        }
+    }).filter(item=> item.name || item.account || item.password);
+
+    if(normalized.length===0){
+        alert("没有可导入的有效记录");
+        return;
+    }
+    if(!confirm(`检测到${normalized.length}条记录，确认导入并与现有数据合并？`)) return;
+    state.items = [...normalized, ...state.items];
+    await save();
+    render();
+    showToast("XLSX导入完成");
+}
+
+async function clearAll() {
+    if (!state.items.length) return;
+    if (!confirm('请确认是否清空全部记录？此操作不可恢复。')) return;
+    state.items = [];
+    await save();
+    resetForm();
+    render();
+    showToast('已清空全部记录');
+}
+//事件绑定
+els.searchInput.addEventListener('input', event => {
+    state.query = event.target.value;
+    render();
+});
+els.saveBtn.addEventListener('click', () => persistItem());
+//表单回车保存
+document.querySelectorAll('.field').forEach(input=>{
+    input.addEventListener('keydown',e=>{
+        if(e.key === 'Enter' && input.tagName !== 'TEXTAREA'){
+            e.preventDefault();
+            persistItem();
+        }
+    })
+})
+els.resetBtn.addEventListener('click', resetForm);
+//密码框内部小眼睛切换
+els.innerEyeBtn.addEventListener('click',()=>{
+    const isPwd = els.passwordInput.type === 'password';
+    els.passwordInput.type = isPwd ? 'text' : 'password';
+    els.innerEyeBtn.textContent = isPwd ? '🙈' : '👁';
+})
+els.toggleMaskBtn.addEventListener('click', () => {
+    state.showPasswords = !state.showPasswords;
+    els.toggleMaskBtn.textContent = state.showPasswords ? '列表隐藏密码' : '列表显示密码';
+    render();
+});
+els.exportBtn.addEventListener('click', exportXlsx);
+els.importInput.addEventListener('change', async event => {
+    const [file] = event.target.files;
+    if (file) await importXlsx(file);
+    event.target.value = '';
+});
+els.clearBtn.addEventListener('click', () => clearAll());
+els.list.addEventListener('click', async event => {
+    const button = event.target.closest('button');
+    const itemNode = event.target.closest('[data-id]');
+    if (!button || !itemNode) return;
+    const item = state.items.find(entry => entry.id === itemNode.dataset.id);
+    if (!item) return;
+    const action = button.dataset.action;
+    if (action === 'edit') fillForm(item);
+    if (action === 'toggle-hide') {
+        item.hidden = !item.hidden;
+        item.updatedAt = Date.now();
+        await save();
+        render();
+    }
+    if (action === 'delete') {
+        if (confirm(`请确认是否删除 ${item.name} ？`)) {
+            state.items = state.items.filter(entry => entry.id !== item.id);
+            await save();
+            render();
+            showToast('已删除');
+        }
+    }
+    if (action === 'copy-name') await copyText(item.name);
+    if (action === 'copy-account') await copyText(item.account);
+    if (action === 'copy-password') await copyText(item.password);
+});
+els.list.addEventListener('dblclick', event => {
+    const itemNode = event.target.closest('[data-id]');
+    if (!itemNode) return;
+    const item = state.items.find(entry => entry.id === itemNode.dataset.id);
+    if (item) fillForm(item);
+});
+//启动
+load().then(render);
+</script>
+</body>
+</html>
