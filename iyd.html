@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阅Y读</title>
+    <style>
+        * {margin: 0;padding: 0;box-sizing: border-box;}
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #333;
+            background-color: #fff;
+            padding: 2rem;
+            padding-bottom: 6rem; /* 给悬浮按钮留空间 */
+            min-height: 100vh;
+        }
+
+        /* ===== 悬浮按钮 ===== */
+        .ctrl-btn {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            width: 3.2rem;
+            height: 3.2rem;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.12);
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            z-index: 999;
+        }
+        .ctrl-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22), 0 2px 4px rgba(0, 0, 0, 0.12);
+        }
+        .ctrl-btn:active {
+            transform: scale(0.94);
+        }
+        .ctrl-btn:focus-visible {
+            outline: 2px solid #007bff;
+            outline-offset: 2px;
+        }
+        .ctrl-btn.dragging {
+            cursor: grabbing;
+            transition: none;
+        }
+
+        /* ===== 句子高亮（淡色）===== */
+        #content span.sentence {
+            transition: background-color 0.15s, color 0.15s;
+            border-radius: 3px;
+        }
+        #content span.sentence.active {
+            background-color: rgba(255, 229, 143, 0.35); /* 淡黄 */
+        }
+        #content span.sentence.done {
+            color: #b0b0b0; /* 淡灰，比原来 #999 更浅 */
+        }
+    </style>
+</head>
+<body>
+    <div id="content">
+        <h1>你有没有过这样的时刻</h1>
+        <p>它不说话，但它操纵。你以为你在做决定，其实很多决定在你说出“我决定”之前，就已经在潜意识里完成了。广告商知道这一点，所以在画面里埋下暗示；催眠师知道这一点，所以用缓慢的语调绕过你的警觉；你自己也知道，只是不愿承认——那些反复出现的选择，那些总也戒不掉的习惯，大多不是理性赢的，而是潜意识早就替你投了票。</p>
+        <p>你说不清为什么。你把它归结为“直觉”“习惯”“第六感”。但更准确的名字，是潜意识</p>
+ <p>xian yong HE</p>
+ <p>意识像一间没有灯的房间。你日常的意识是手电筒，照到哪里，哪里才亮；而那间房间里堆着的东西——你童年听过的一句话，一次没说出口的委屈，一个反复被否定的念头——它们一直在，只是你很少看见</p>
+
+        <p>暗示最可怕的地方，在于它安静。它不争辩，不强迫，只是日复一日地往那间黑屋子里放一样东西。一句“你不行”，放上一百次，就成了你对自己的默认设置。一句“你可以”，同样放上一百次，也会慢慢变成你伸手时的底气。所以，别只盯着意识里的道理。道理你都懂，可你做不到。真正要改的，是那间没有灯的房间。
+把灯打开，看看里面到底堆了什么。然后，一件一件地，重新放</p>
+
+
+ <p>小时候，我总觉得想象力是藏在枕头底下的一件小东西。它不大，也不沉，却能把一整间屋子撑成一片原野。
+
+关了灯以后，天花板就不再是天花板。那片白色的、被月光落了一小块的地方，是我白天没走到头的路。我躺在那儿，把它想成海，想成雪，想成一条从家门口一直铺到天边的河。河水没有声音，可我知道它在流，因为我把耳朵贴在了枕头上。
+
+后来长大了，屋子变小了。书桌、柜子、椅子，每一样都有它该在的位置，连风从窗缝里钻进来，也要按着某个方向走。大人说，这叫规矩。我点点头，把想象收起来，像收一件过季的衣裳。
+
+可有些东西是收不住的。
+
+比如傍晚坐公交，窗外一片一片退后的灯，我会想，每一盏灯下面都住着一个人，他们今天也许开心，也许不。比如下雨天，水顺着玻璃往下爬，我会想，那是天空在写一封很长很长的信，只是一直没写完。比如一个人走夜路，脚步声跟着自己，我会想，那是另一个我在前面替我探路。
+
+想象力从来不是凭空来的。它从你见过的东西里长出来，又从你没见过的地方探出头。它不吵，也不争，只是在你发呆的时候，轻轻推你一下，说：再看看，再想想，也许不是这样。
+
+我曾经以为，想象力是孩子的专利。后来才明白，孩子不是拥有想象力，孩子只是没有学会把它关掉。而长大，与其说是失去了它，不如说是把它锁进了抽屉，钥匙还攥在自己手里。
+
+所以现在，我偶尔会把抽屉打开一会儿。不用太久，一会儿就够。让天花板重新变成海，让路灯下面重新住上人，让天空把那封信慢慢写完。
+
+想象力不是逃离现实。它只是提醒你：现实，还可以是另一个样子。</p>
+
+
+
+
+
+    </div>
+
+    <button class="ctrl-btn" id="readBtn" title="点击朗读/暂停文本">🔊</button>
+
+    <script>
+        const content = document.getElementById('content');
+        const readBtn = document.getElementById('readBtn');
+
+        // ===== 状态 =====
+        let sentences = [];
+        let currentIdx = 0;
+        let state = 'idle';      // idle | reading | paused
+        let speech = null;
+
+        const END_CHARS = new Set(['.', '!', '?', '。', '！', '？', '…', ';', '；']);
+
+        function isSentenceEnd(text, i) {
+            const ch = text[i];
+            if (!END_CHARS.has(ch)) return false;
+            if (i + 1 < text.length && END_CHARS.has(text[i + 1])) return false;
+            if (ch === '.' && i > 0 && /\d/.test(text[i - 1]) && i + 1 < text.length && /\d/.test(text[i + 1])) return false;
+            if (ch === '.' && i > 0) {
+                const before = text.slice(Math.max(0, i - 3), i);
+                if (/\b(Mr|Mrs|Ms|Dr|Prof|St|vs|etc)$/.test(before)) return false;
+            }
+            return true;
+        }
+
+        // ===== 按句切分 =====
+        function buildSentences() {
+            sentences = [];
+            const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT, null);
+            const textNodes = [];
+            while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+            textNodes.forEach(node => {
+                const text = node.nodeValue;
+                if (!text.trim()) return;
+
+                const frag = document.createDocumentFragment();
+                let start = 0;
+                for (let i = 0; i < text.length; i++) {
+                    if (isSentenceEnd(text, i)) {
+                        let end = i + 1;
+                        while (end < text.length && /\s/.test(text[end])) end++;
+                        const seg = text.slice(start, end);
+                        if (seg.trim()) {
+                            const span = document.createElement('span');
+                            span.className = 'sentence';
+                            span.textContent = seg;
+                            frag.appendChild(span);
+                            sentences.push({ span, text: seg.trim() });
+                        } else {
+                            frag.appendChild(document.createTextNode(seg));
+                        }
+                        start = end;
+                        i = end - 1;
+                    }
+                }
+                if (start < text.length) {
+                    const seg = text.slice(start);
+                    if (seg.trim()) {
+                        const span = document.createElement('span');
+                        span.className = 'sentence';
+                        span.textContent = seg;
+                        frag.appendChild(span);
+                        sentences.push({ span, text: seg.trim() });
+                    } else {
+                        frag.appendChild(document.createTextNode(seg));
+                    }
+                }
+                node.parentNode.replaceChild(frag, node);
+            });
+        }
+
+        // ===== 高亮 =====
+        function clearHighlight() {
+            sentences.forEach(s => s.span.classList.remove('active', 'done'));
+        }
+
+        function setActive(idx) {
+            sentences.forEach((s, i) => {
+                s.span.classList.remove('active');
+                if (i < idx) s.span.classList.add('done');
+                else if (i === idx) s.span.classList.add('active');
+                else s.span.classList.remove('done');
+            });
+            if (sentences[idx]) {
+                sentences[idx].span.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            }
+        }
+
+        function stopHighlight() {
+            sentences.forEach(s => s.span.classList.remove('active'));
+        }
+
+        // ===== 逐句朗读 =====
+        function speakSentence(idx) {
+            if (idx >= sentences.length) {
+                stopHighlight();
+                state = 'idle';
+                readBtn.textContent = '🔊';
+                readBtn.title = '点击朗读';
+                return;
+            }
+            currentIdx = idx;
+            setActive(idx);
+
+            const text = sentences[idx].text;
+            speech = new SpeechSynthesisUtterance(text);
+            speech.lang = /[\u4e00-\u9fff]/.test(text) ? 'zh-CN' : 'en-US';
+
+            speech.onend = () => {
+                if (state === 'reading' || state === 'paused') {
+                    speakSentence(idx + 1);
+                }
+            };
+            speech.onerror = () => {
+                if (state === 'reading' || state === 'paused') {
+                    speakSentence(idx + 1);
+                }
+            };
+
+            window.speechSynthesis.speak(speech);
+        }
+
+        function startReading() {
+            window.speechSynthesis.cancel();
+            state = 'reading';
+            readBtn.textContent = '❤️';
+            readBtn.title = '暂停朗读';
+            clearHighlight();
+            speakSentence(0);
+        }
+
+        readBtn.addEventListener('click', () => {
+            if (state === 'idle') {
+                startReading();
+            } else if (state === 'reading') {
+                window.speechSynthesis.pause();
+                state = 'paused';
+                readBtn.textContent = '🔊';
+                readBtn.title = '继续朗读';
+            } else {
+                window.speechSynthesis.resume();
+                state = 'reading';
+                readBtn.textContent = '❤️';
+                readBtn.title = '暂停朗读';
+            }
+        });
+
+        // ===== 悬浮按钮拖动 =====
+        (function enableDrag() {
+            let dragging = false;
+            let startX, startY, startLeft, startTop;
+
+            const getPos = () => {
+                const rect = readBtn.getBoundingClientRect();
+                return { left: rect.left, top: rect.top };
+            };
+
+            const onPointerDown = (e) => {
+                // 只响应主键/触摸
+                if (e.button !== undefined && e.button !== 0) return;
+                dragging = true;
+                readBtn.classList.add('dragging');
+                const pos = getPos();
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = pos.left;
+                startTop = pos.top;
+                // 转为绝对定位坐标
+                readBtn.style.left = pos.left + 'px';
+                readBtn.style.top = pos.top + 'px';
+                readBtn.style.right = 'auto';
+                readBtn.style.bottom = 'auto';
+                readBtn.setPointerCapture?.(e.pointerId);
+                e.preventDefault();
+            };
+
+            const onPointerMove = (e) => {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                const w = readBtn.offsetWidth;
+                const h = readBtn.offsetHeight;
+                const maxLeft = window.innerWidth - w;
+                const maxTop = window.innerHeight - h;
+                const left = Math.min(Math.max(0, startLeft + dx), maxLeft);
+                const top = Math.min(Math.max(0, startTop + dy), maxTop);
+                readBtn.style.left = left + 'px';
+                readBtn.style.top = top + 'px';
+            };
+
+            const onPointerUp = (e) => {
+                if (!dragging) return;
+                dragging = false;
+                readBtn.classList.remove('dragging');
+                readBtn.releasePointerCapture?.(e.pointerId);
+            };
+
+            readBtn.addEventListener('pointerdown', onPointerDown);
+            readBtn.addEventListener('pointermove', onPointerMove);
+            readBtn.addEventListener('pointerup', onPointerUp);
+            readBtn.addEventListener('pointercancel', onPointerUp);
+        })();
+
+        buildSentences();
+    </script>
+</body>
+</html>
